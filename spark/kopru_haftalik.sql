@@ -36,6 +36,6 @@ ORDER BY ort_oynama DESC;
 -- 1. Spark Adım 1'deki join için hangi stratejiyi seçti? Planın hangi satırında gördünüz, neden bu stratejiyi seçti?
 -- Cevap: BroadcastHashJoin stratejisini seçti (EXPLAIN planında BroadcastHashJoin / BroadcastExchange satırı). lake.gold.kopru_saatlik yalnızca 40.083 satırlık küçük bir tablo olduğundan ve dosya boyutu Spark'ın broadcast eşiğinin altında kaldığından shuffle maliyetinden kaçınmak için bu yöntem seçildi.
 -- 2. lake.gold.kopru_haftalik kaç dosyadan oluşuyor? Bu tabloya partition ekler miydiniz? Neden?
--- Cevap: Tablo küçük bir gold tablosu (37.226 satır) olduğu için partition olmadan az sayıda (Spark çıktısındaki .files sonucuna göre 1) dosyadan oluşur. Partition eklemezdim; küçük veride partition eklemek çok sayıda küçük dosya oluşturarak metadata ve okuma maliyetini artırır.
+-- Cevap: Tablo 37.226 satırdan ve yalnızca 1 Parquet dosyasından oluşuyor. Partition eklemezdim; küçük veride partition eklemek çok sayıda küçük dosya oluşturarak metadata ve okuma maliyetini artırır.
 -- 3. Adım 2'nin sonucuna göre bakım ekibi geçen haftanın gece trafiğine hangi köprüde en az güvenebilir?
--- Cevap: Adım 2 sorgusu çalıştırıldığında ort_oynama değeri en yüksek çıkan köprüde en az güvenebilir (Codespace Spark çıktısından doğrulanacaktır).
+-- Cevap: Yavuz Sultan Selim Köprüsü (saat 03.00'te ort_oynama 13.1 ile en yüksek oynamaya sahip; onu Haliç Köprüsü 7.2, 15 Temmuz Şehitler Köprüsü 6.0, Fatih Sultan Mehmet Köprüsü 5.5 ve Galata Köprüsü 4.5 izliyor).
